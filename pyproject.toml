@@ -1,2 +1,13 @@
+[project]
+name = "blast"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi",
+  "uvicorn",
+  "httpx",
+  "python-multipart",
+]
+
 [tool.vercel]
 entrypoint = "app.main:app"
