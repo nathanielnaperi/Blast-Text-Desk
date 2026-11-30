@@ -9,10 +9,20 @@ import webbrowser
 from contextlib import asynccontextmanager
 from pathlib import Path
 
+import sys
+
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
+
+# Vercel loads this file by path, not as part of the package, so a relative
+# import crashes the function before any page can render.
+_ROOT = Path(__file__).resolve().parent.parent
+if str(_ROOT) not in sys.path:
+    sys.path.insert(0, str(_ROOT))
+
+from app import db, sender, sms
 
 
 class FreshStatic(StaticFiles):
@@ -20,8 +30,6 @@ class FreshStatic(StaticFiles):
         response = await super().get_response(path, scope)
         response.headers["Cache-Control"] = "no-cache"
         return response
-
-from . import db, sender, sms
 
 STATIC = Path(__file__).resolve().parent / "static"
 
