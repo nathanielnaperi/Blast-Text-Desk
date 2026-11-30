@@ -12,7 +12,20 @@ from pathlib import Path
 from .sms import normalize_phone, parse_people_blob, personalize
 
 ROOT = Path(__file__).resolve().parent.parent
-DB_PATH = Path(os.environ.get("HAIL_DB", ROOT / "data" / "hail.db"))
+
+
+def _db_path() -> Path:
+    chosen = os.environ.get("HAIL_DB")
+    if chosen:
+        return Path(chosen)
+    # Vercel’s project files are read-only. /tmp is the writable disk, and it
+    # is wiped when the function goes idle.
+    if os.environ.get("VERCEL"):
+        return Path("/tmp/hail.db")
+    return ROOT / "data" / "hail.db"
+
+
+DB_PATH = _db_path()
 MAX_RECIPIENTS = 5000
 
 _lock = threading.RLock()
@@ -111,9 +124,13 @@ def init() -> None:
 
 
 def _connect() -> sqlite3.Connection:
-    global _conn
+    global _conn, DB_PATH
     if _conn is None:
-        DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        try:
+            DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+        except OSError:
+            DB_PATH = Path("/tmp/hail.db")
+            DB_PATH.parent.mkdir(parents=True, exist_ok=True)
         _conn = sqlite3.connect(DB_PATH, check_same_thread=False)
         _conn.row_factory = sqlite3.Row
         _conn.execute("PRAGMA foreign_keys = ON")
