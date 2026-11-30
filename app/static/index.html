@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blast · Text desk</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="shell">
+    <aside>
+      <div class="brand">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="9" fill="#e23b22"/>
+            <path d="M8 21.5 16 8l8 13.5" fill="none" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/>
+            <path d="M11.2 16.2h9.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div>
+          <strong>Blast</strong>
+          <span>Text desk</span>
+        </div>
+      </div>
+      <nav class="nav">
+        <button type="button" data-nav="home">Home</button>
+        <button type="button" data-nav="contacts">Contacts</button>
+        <button type="button" data-nav="campaigns">Campaigns</button>
+        <button type="button" data-nav="settings">Settings</button>
+      </nav>
+      <div class="nav-foot">
+        <span id="mode-badge" class="mode">Demo</span>
+        <span id="send-badge" class="send-badge" hidden>Sending</span>
+      </div>
+    </aside>
+    <section id="view"></section>
+  </div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <div id="modal-root"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
